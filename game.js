@@ -146,8 +146,8 @@ function floaters(x,y,kind,cols,n,spread=120,rise=170,dur=1100,sz=[26,46]){
     run(e,[{transform:`translate3d(${x+R(-30,30)}px,${y}px,0) scale(.2) rotate(0)`,opacity:0},{transform:`translate3d(${x+dx*.5}px,${y-rise*.5}px,0) scale(1.1) rotate(${R(-20,20)}deg)`,opacity:1,offset:.3},{transform:`translate3d(${x+dx}px,${y-rise}px,0) scale(.8) rotate(${R(-40,40)}deg)`,opacity:0}],{duration:dur,delay,easing:'ease-out'});}
 }
 function flame(x,y,dir){ // 매워서 불을 뿜어요
-  for(let i=0;i<9;i++){const s=R(40,80), e=fxEl(`<div style="width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fff3a0,#ffb52e 45%,#ff5a2a 80%,rgba(255,60,30,0))"></div>`,s,s);
-    run(e,[{transform:`translate3d(${x}px,${y}px,0) scale(.2)`,opacity:.95},{transform:`translate3d(${x+dir*R(110,230)}px,${y+R(-40,30)}px,0) scale(${R(1.1,1.8)})`,opacity:0}],{duration:R(550,850),delay:i*55,easing:'ease-out'});}
+  for(let i=0;i<9;i++){const s=R(80,150), e=fxEl(`<div style="width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fff3a0,#ffb52e 45%,#ff5a2a 80%,rgba(255,60,30,0))"></div>`,s,s);
+    run(e,[{transform:`translate3d(${x-40}px,${y-40}px,0) scale(.2)`,opacity:.95},{transform:`translate3d(${x-40+dir*R(120,260)}px,${y-40+R(-50,30)}px,0) scale(${R(1,1.5)})`,opacity:0}],{duration:R(550,850),delay:i*55,easing:'ease-out'});}
 }
 function snow(x,y){ for(let i=0;i<10;i++){const s=R(14,26), e=fxEl(`<svg viewBox="0 0 24 24" width="${s}" height="${s}"><path d="M12 2v20M3.500 7l17 10M3.500 17l17-10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`,s,s);
     run(e,[{transform:`translate3d(${x+R(-170,170)}px,${y-R(120,220)}px,0) rotate(0)`,opacity:0},{opacity:.95,offset:.2},{transform:`translate3d(${x+R(-190,190)}px,${y+R(20,130)}px,0) rotate(${R(90,260)}deg)`,opacity:0}],{duration:R(900,1300),delay:i*70});}}
